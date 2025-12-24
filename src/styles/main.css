@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105;
+  }
+  .btn-secondary {
+    @apply px-6 py-3 border-2 border-slate-200 rounded-xl text-sm font-semibold text-slate-700 bg-gradient-to-br from-white to-slate-50 shadow-sm hover:shadow-md hover:border-slate-300 transition-all;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-xl p-6 border border-slate-200;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 border-2 border-slate-200 rounded-xl text-base text-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation: fadeIn 0.3s ease-out, slideUp 0.4s ease-out;
+  }
+}
+
+/* Toast notifications */
+.toast {
+  @apply fixed bottom-4 right-4 px-6 py-4 rounded-xl shadow-2xl z-50 animate-in;
+}
+.toast-success { @apply bg-emerald-500 text-white; }
+.toast-error { @apply bg-red-500 text-white; }
+.toast-info { @apply bg-blue-500 text-white; }
+
+/* Loading spinner */
+.spinner {
+  @apply w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Modal */
+.modal-overlay {
+  @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-40 flex items-center justify-center p-4;
+}
+.modal-content {
+  @apply bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-auto animate-in;
+}
+
+/* Drop zone */
+.drop-zone {
+  @apply border-2 border-dashed border-slate-300 rounded-xl p-8 text-center transition-all;
+}
+.drop-zone.drag-over {
+  @apply border-blue-500 bg-blue-50;
+}
+
+/* Results comparison */
+.result-before {
+  @apply bg-red-50 border-l-4 border-red-500 p-4 rounded-lg;
+}
+.result-after {
+  @apply bg-emerald-50 border-l-4 border-emerald-500 p-4 rounded-lg;
+}
